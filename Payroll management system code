@@ -1,0 +1,58 @@
+#include <stdio.h> #define MAX 100 typedef struct {
+int id;
+char name[50]; float hours, rate; float gross, net;
+} Employee;
+Employee employees[MAX]; int count = 0;
+void addEmployee(); void viewEmployees(); void searchEmployee(); int main() {
+ 
+int choice; while (1) {
+printf("\n=== Payroll Management System ===\n"); printf("1. Add Employee\n");
+printf("2. View All Employees\n"); printf("3. Search Employee by ID\n"); printf("4. Exit\n");
+printf("Enter your choice: "); scanf("%d", &choice); switch (choice) {
+case 1:
+addEmployee(); break;
+case 2:
+viewEmployees(); break;
+case 3:
+searchEmployee(); break;
+case 4:
+printf("Exiting program.\n"); return 0;
+default:
+printf("Invalid choice! Try again.\n");
+}
+}
+}
+void addEmployee() { if (count >= MAX) {
+printf("Cannot add more employees! Limit reached.\n"); return;
+}
+Employee emp;
+ 
+printf("\nEnter Employee ID: "); scanf("%d", &emp.id); printf("Enter Name: "); scanf("%s", emp.name); printf("Enter Hours Worked: "); scanf("%f", &emp.hours); printf("Enter Hourly Rate: "); scanf("%f", &emp.rate); emp.gross = emp.hours * emp.rate;
+emp.net = emp.gross - (emp.gross * 0.10); employees[count] = emp;
+count++;
+printf("Employee added successfully!\n");
+}
+void viewEmployees() { if (count == 0) {
+printf("No employee records found.\n"); return;
+}
+printf("\n%-5s %-15s %-10s %-10s %-10s %-10s\n", "ID", "Name", "Hours", "Rate", "Gross", "Net");
+printf("	\n");
+for (int i = 0; i < count; i++) { Employee emp = employees[i];
+printf("%-5d %-15s %-10.2f %-10.2f %-10.2f %-10.2f\n",
+emp.id, emp.name, emp.hours, emp.rate, emp.gross, emp.net);
+}
+}
+void searchEmployee() { if (count == 0) {
+printf("No employee records found.\n"); return;
+}
+ 
+int id, found = 0;
+printf("Enter Employee ID to search: "); scanf("%d", &id);
+for (int i = 0; i < count; i++) { if (employees[i].id == id) {
+Employee emp = employees[i]; printf("\nEmployee Found!\n"); printf("ID: %d\n", emp.id); printf("Name: %s\n", emp.name); printf("Hours: %.2f\n", emp.hours); printf("Rate: %.2f\n", emp.rate); printf("Gross: %.2f\n", emp.gross); printf("Net: %.2f\n", emp.net); found = 1;
+break;
+}
+}
+if (!found)
+printf("Employee with ID %d not found.\n", id);
+}
